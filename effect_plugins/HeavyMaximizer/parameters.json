@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "plugin": "Heavy Maximizer",
+  "version": "0.1.1",
+  "kind": "effect",
+  "parameters": [
+    {
+      "id": "gain",
+      "name": "Gain",
+      "type": "float",
+      "min": -12,
+      "max": 30,
+      "step": 0.1,
+      "skew": 1,
+      "unit": "dB",
+      "default": 0,
+      "description": "Increase drive into both dynamics stages."
+    },
+    {
+      "id": "character",
+      "name": "Character",
+      "type": "float",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "skew": 1,
+      "unit": "%",
+      "default": 0,
+      "description": "Increase transient clipping from Clean to Heavy."
+    },
+    {
+      "id": "ceiling",
+      "name": "Ceiling",
+      "type": "float",
+      "min": -12,
+      "max": 0,
+      "step": 0.01,
+      "skew": 1,
+      "unit": "dBTP",
+      "default": -1,
+      "description": "Upper target for normal PCM output."
+    },
+    {
+      "id": "autoRelease",
+      "name": "Auto Release",
+      "type": "bool",
+      "default": true,
+      "description": "Adapt recovery to the program material."
+    },
+    {
+      "id": "release",
+      "name": "Release",
+      "type": "float",
+      "min": 10,
+      "max": 1000,
+      "step": 1,
+      "skew": 1,
+      "unit": "ms",
+      "default": 150,
+      "description": "Increase release time or adaptive baseline."
+    },
+    {
+      "id": "lookahead",
+      "name": "Lookahead",
+      "type": "float",
+      "min": 1,
+      "max": 20,
+      "step": 0.1,
+      "skew": 1,
+      "unit": "ms",
+      "default": 5,
+      "description": "Extend the main limiter attack ramp."
+    },
+    {
+      "id": "link",
+      "name": "Stereo Link",
+      "type": "float",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "skew": 1,
+      "unit": "%",
+      "default": 100,
+      "description": "Share more attenuation between channels."
+    },
+    {
+      "id": "oversampling",
+      "name": "Oversampling",
+      "type": "choice",
+      "choices": [
+        "4x",
+        "8x",
+        "16x"
+      ],
+      "default": 1,
+      "description": "Select the clipper rate when Oversampling Enabled is on."
+    },
+    {
+      "id": "target",
+      "name": "Target LUFS",
+      "type": "float",
+      "min": -24,
+      "max": -5,
+      "step": 0.1,
+      "skew": 1,
+      "unit": "LUFS",
+      "default": -12,
+      "description": "Set the desired loudness for Learn."
+    },
+    {
+      "id": "oversamplingEnabled",
+      "name": "Oversampling Enabled",
+      "type": "bool",
+      "default": true,
+      "description": "Off runs the soft clipper at host rate. True peak protection remains active."
+    }
+  ]
+}
