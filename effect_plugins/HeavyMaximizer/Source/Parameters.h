@@ -13,7 +13,7 @@ inline constexpr std::array<Spec, count> specs {{
     { "link", "Stereo Link", 0, 100, 1.00f, 100, "%" },
     { "oversampling", "Oversampling", 0, 2, 1.00f, 1, "" },
     { "target", "Target LUFS", -24, -5, 0.10f, -12, "LUFS" },
-    { "oversamplingEnabled", "Oversampling Enabled", 0, 1, 1.00f, 1, "" },
+    { "oversamplingEnabled", "Oversampling Enabled", 0, 1, 1.00f, 0, "" },
 }};
 struct Settings {
     std::array<float,count> values {};

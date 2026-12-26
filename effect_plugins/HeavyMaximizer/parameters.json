@@ -111,7 +111,7 @@
       "id": "oversamplingEnabled",
       "name": "Oversampling Enabled",
       "type": "bool",
-      "default": true,
+      "default": false,
       "description": "Off runs the soft clipper at host rate. True peak protection remains active."
     }
   ]

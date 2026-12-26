@@ -1,10 +1,10 @@
 # Heavy Maximizer
 
-Melancholy Dolphin · v0.1.1 · Windows x64 · VST3 / Standalone
+Melancholy Dolphin · v0.1.1-r2 · Windows x64 · VST3 / Standalone
 
 Heavy Maximizer 是一款单声道和立体声母带响度最大化器。用 **Gain** 推高响度，用 **Ceiling** 设定真峰值上限，再用 **Character** 调节软削波和前瞻限制器各自承担的峰值处理量。
 
-**[下载 Windows x64 发行包](https://github.com/SadBigDolphin/HeavyMaximizer/releases/download/v0.1.1/HeavyMaximizer-0.1.1-Windows-x64.zip)** · [使用说明](effect_plugins/HeavyMaximizer/README.md) · [宿主参数](effect_plugins/HeavyMaximizer/parameters.json)
+**[下载 Windows x64 发行包](https://github.com/SadBigDolphin/HeavyMaximizer/releases/download/v0.1.1-r2/HeavyMaximizer-0.1.1-r2-Windows-x64.zip)** · [使用说明](effect_plugins/HeavyMaximizer/README.md) · [宿主参数](effect_plugins/HeavyMaximizer/parameters.json)
 
 ![Heavy Maximizer 的响度表、六秒波形与增益衰减曲线](docs/HeavyMaximizer.png)
 
@@ -21,7 +21,7 @@ Heavy Maximizer 是一款单声道和立体声母带响度最大化器。用 **G
 
 ## 过采样与真峰值
 
-软削波可选 **Off、4×、8×、16×**，默认 8×。Off 使用宿主采样率，重度削波时可能增加混叠。真峰值保护始终独立运行，切换倍率时延迟不变。48 kHz 下插件报告 1,176 个采样的延迟，约 24.5 ms。
+软削波可选 **Off、4×、8×、16×**，新实例默认 Off，已有工程保留原设置。Off 使用宿主采样率，重度削波时可能增加混叠。真峰值保护始终独立运行，切换倍率时延迟不变。48 kHz 下插件报告 1,176 个采样的延迟，约 24.5 ms。
 
 宿主中的 **Oversampling** 保留旧版倍率映射。**Oversampling Enabled** 控制是否启用该倍率，加载旧工程时默认开启。
 

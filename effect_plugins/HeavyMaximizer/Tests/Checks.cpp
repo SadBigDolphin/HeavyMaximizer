@@ -62,7 +62,8 @@ static void oversamplingMenu() {
     juce::ComboBox* menu=nullptr;
     for(auto* child:panel->getChildren())
         if(auto* box=dynamic_cast<juce::ComboBox*>(child)) menu=box;
-    check(menu && menu->getNumItems()==4 && menu->getText()=="8x","default menu");
+    check(menu && menu->getNumItems()==4 && menu->getText()=="Off" && enabled->getValue()==0,"default menu");
+    menu->setSelectedItemIndex(2,juce::sendNotificationSync);
     menu->setSelectedItemIndex(0,juce::sendNotificationSync);
     check(menu->getText()=="Off" && enabled->getValue()==0 && ratio->getValue()==.5f,"disable oversampling");
     p.setStateInformation(legacy.getData(),int(legacy.getSize()));
@@ -117,8 +118,8 @@ static void safety() {
             engine.reset();
             Settings s;
             s[gain]=mode==2?24:9; s[character]=std::min(100.f,mode*50.f);
-            if(mode==3) s[oversamplingEnabled]=0;
-            else s[oversampling]=float(mode);
+            s[oversamplingEnabled]=mode==3 ? 0.f : 1.f;
+            if(mode!=3) s[oversampling]=float(mode);
             s[ceiling]=mode==2?-6.f:mode==1?-1.f:0.f;
             s[lookahead]=mode==2?1:5; s[heavy::link]=mode==1?0:100;
             int channels=mode==0?1:2;

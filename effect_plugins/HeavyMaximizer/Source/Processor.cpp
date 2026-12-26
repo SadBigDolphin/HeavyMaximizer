@@ -75,7 +75,7 @@ void Processor::setStateInformation(const void* data,int bytes) {
             auto id=current.getProperty("id").toString();
             if(!restored.getChildWithProperty("id",id).isValid()) {
                 auto copy=current.createCopy();
-                copy.setProperty("value",tree.getParameterRange(id).convertFrom0to1(tree.getParameter(id)->getDefaultValue()),nullptr);
+                copy.setProperty("value",id==specs[oversamplingEnabled].id ? 1.f : tree.getParameterRange(id).convertFrom0to1(tree.getParameter(id)->getDefaultValue()),nullptr);
                 restored.appendChild(copy,nullptr);
             }
         }
